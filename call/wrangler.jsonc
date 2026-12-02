@@ -1,0 +1,50 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "team-app-call",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-05",
+  "durable_objects": {
+    "bindings": [
+      { "name": "CALL_SESSION", "class_name": "CallSession" },
+      { "name": "DEMO_GATE", "class_name": "DemoGate" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1-call-session", "new_sqlite_classes": ["CallSession"] },
+    { "tag": "v2-demo-gate", "new_sqlite_classes": ["DemoGate"] }
+  ],
+  // workers.dev only. A custom domain would be a DNS change, which needs the owner.s OK.
+  "workers_dev": true,
+  "services": [{ "binding": "WEB_WORKER", "service": "team-app-web" }],
+  // Reference documents for the web assistant.
+  // Loaded with `wrangler kv key put`, never committed here.
+  "kv_namespaces": [{ "binding": "REFERENCE_DOCS", "id": "PLACEHOLDER" }],
+  // Texted replies are on (A2P campaign verified Nov 23 2026). Set this to "false" and deploy to stop them.
+  // Voice: ElevenLabs "a stock voice" on v4 Turbo. Rollback: AGENT_TTS_PROVIDER "Amazon", AGENT_VOICE "Joanna-Neural",
+  // AGENT_GREETING_MODE "gather", then npx wrangler deploy.
+  // Demo line: any number not on teamapp.agent_callers gets sample data,
+  // with daily caps in the DemoGate object. Set DEMO_LINE to "off" and deploy to go back to the
+  // old public-only answer for unknown numbers.
+  "vars": {
+    "DEMO_LINE": "on",
+    "DEMO_LINE_ORG_ID": "00000000-0000-0000-0000-000000000000",
+    "SMS_REPLIES_ENABLED": "true",
+    "TWILIO_MESSAGING_SERVICE_SID": "PLACEHOLDER",
+    "AGENT_TTS_PROVIDER": "ElevenLabs",
+    "AGENT_VOICE": "PLACEHOLDER",
+    "AGENT_GREETING_MODE": "relay"
+  },
+  // Logs are event names only. Invocation logs are off so a Twilio body (the transcript) is not stored.
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "team-app-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "routes": [{ "pattern": "mcp.example.com", "custom_domain": true }],
+  "rules": [
+    { "type": "Text", "globs": ["**/*.html"], "fallthrough": true },
+    { "type": "Data", "globs": ["**/*.woff2"], "fallthrough": true }
+  ],
+  // Secrets are set with `wrangler secret put` (see .dev.vars.example); these two aren't secret.
+  "vars": {
+    "PUBLIC_URL": "https://mcp.example.com",
+    "ALLOWED_REDIRECT_ORIGINS": "https://claude.ai",
+    // Real sign-in. "open" (dev period, mock data only) skipped the passcode.
+    "AUTH_MODE": "passcode",
+    "CALL_WORKER_URL": "https://app.example.com"
+  },
+  "services": [{ "binding": "CALL_WORKER", "service": "team-app-call" }],
+  "durable_objects": {
+    "bindings": [
+      { "name": "MCP_OBJECT", "class_name": "TeamAppMCP" },
+      { "name": "MOCK_STORE", "class_name": "MockStore" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["TeamAppMCP"] },
+    { "tag": "v2", "new_sqlite_classes": ["MockStore"] }
+  ],
+  // No id: wrangler dev uses local storage, and `wrangler deploy` provisions the namespace.
+  "kv_namespaces": [{ "binding": "OAUTH_KV" }]
+}

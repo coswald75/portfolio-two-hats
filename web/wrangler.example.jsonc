@@ -1,0 +1,9 @@
+{
+  // Example configuration. Replace every PLACEHOLDER before use.
+  "name": "team-app-web",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  "vars": {
+    "SUPABASE_URL": "https://PLACEHOLDER.supabase.co"
+  }
+}

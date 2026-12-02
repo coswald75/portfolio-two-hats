@@ -1,0 +1,50 @@
+# Names only. Copy to .dev.vars (gitignored) for local `wrangler dev`.
+# In production these are secrets: wrangler secret put <NAME>
+# Never put a real key in this file.
+
+# Required. Twilio signs every voice webhook with this token.
+TWILIO_AUTH_TOKEN=
+
+# One of these is required to write the plan. If both are set, Anthropic is used
+# unless LLM_PROVIDER=openai. See call/README.md.
+ANTHROPIC_API_KEY=
+OPENAI_API_KEY=
+
+# Optional. "anthropic" or "openai".
+LLM_PROVIDER=
+
+# Optional model overrides. Defaults are in src/driver.ts.
+ANTHROPIC_MODEL=
+OPENAI_MODEL=
+
+# Required to send the plan. The inbox id is the AgentMail inbox to send from.
+AGENTMAIL_API_KEY=
+AGENTMAIL_INBOX_ID=
+
+# Required. While the church is mock data, every plan is emailed here and nowhere else.
+TEST_EMAIL_TO=
+
+# Optional. Crossway ESV API token. Without it, verses stay references only.
+ESV_API_KEY=
+
+# Live assistant (/agent). See call/README.md. None of these belong in the repo.
+# AGENT_MODEL defaults to claude-sonnet-5-5 at low effort. The DRIVER plan still uses ANTHROPIC_MODEL.
+AGENT_MODEL=
+
+# PostgREST origin and a server key that can read the teamapp schema and call the public search RPCs.
+SUPABASE_URL=
+SUPABASE_AGENT_KEY=
+
+# Optional RPC names. Defaults: bot_search_sermons and book_semantic_search_text.
+SERMON_SEARCH_RPC=
+BOOK_SEARCH_RPC=
+
+# Optional. Needed for sermon search, same Voyage call Concierge Bot uses. Book search embeds itself.
+VOYAGE_API_KEY=
+
+# Optional. Church id stored on call_logs when the caller is not on the allowlist.
+AGENT_CHURCH_ID=
+
+# Optional. Deepgram pre-recorded transcription for press-2 messages, including those over 120 seconds.
+# Without it, Twilio still transcribes 2 to 120 second recordings.
+DEEPGRAM_API_KEY=
